@@ -2,6 +2,8 @@
 
 Two-road traffic light controller on the Waveshare XNUCLEO-F103RB. A 10 ms TIM2 interrupt drives the cooperative scheduler. A DHT20 and a 16x2 I2C LCD share the red Grove I2C ports. The measured 7-bit addresses are `0x38` for the DHT20 and `0x21` for the LCD.
 
+The demonstrated firmware is recorded at tag `v1.0-final` (commit `c2236ad`).
+
 ## Build and flash
 
 1. In STM32CubeIDE, choose **File → Open Projects from File System** and select the repository folder.
@@ -17,7 +19,7 @@ Two-road traffic light controller on the Waveshare XNUCLEO-F103RB. A 10 ms TIM2 
 | Manual | Per-road color, plus DHT20 temperature and humidity | Press D8 to advance one phase, after the amber or all-red interval has elapsed. Press D7 for Timing Adjustment. |
 | Timing Adjustment | Selected color and all three durations in seconds | Press D8 to select red, green or amber. Press D9 to increase or D10 to decrease by one second. Press D7 to apply and return to Automatic. An invalid combination keeps the controller in Timing Adjustment. |
 
-Every mode switch sets both roads to red first. After power-up the controller starts in Automatic with red at 7 s, green at 3 s and amber at 2 s. Both roads are red for 1 s between opposing turns. A setting can be applied when `red >= green + amber + 2 s`. Each all-red interval is `(red - green - amber) / 2`. Invalid settings leave the applied durations intact. Settings are stored in RAM, so reset restores the defaults.
+Every mode switch sets both roads to red first. After power-up the controller starts in Automatic with red at 7 s, green at 3 s and amber at 2 s. With these default durations, both roads are red for 1 s between opposing turns. A setting can be applied when `red >= green + amber + 2 s`. Each all-red interval is `(red - green - amber) / 2`. Invalid settings leave the applied durations intact. Settings are stored in RAM, so reset restores the defaults.
 
 ## Source layout
 
